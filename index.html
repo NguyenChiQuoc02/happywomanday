@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Ngày 20/10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #0066cc 0%, #ffffff 50%, #0066cc 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .flower-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        .flower {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .flower:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        /* Hoa hồng */
+        .rose {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Lớp cánh ngoài */
+        .rose-petal {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(135deg, #e91e63 0%, #f06292 50%, #f8bbd0 100%);
+            border-radius: 60% 20% 60% 20%;
+            top: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.1), 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .rose-petal:nth-child(1) {
+            transform: translate(-50%, -50%) rotate(0deg) translateY(-20px);
+        }
+        .rose-petal:nth-child(2) {
+            transform: translate(-50%, -50%) rotate(60deg) translateY(-20px);
+        }
+        .rose-petal:nth-child(3) {
+            transform: translate(-50%, -50%) rotate(120deg) translateY(-20px);
+        }
+        .rose-petal:nth-child(4) {
+            transform: translate(-50%, -50%) rotate(180deg) translateY(-20px);
+        }
+        .rose-petal:nth-child(5) {
+            transform: translate(-50%, -50%) rotate(240deg) translateY(-20px);
+        }
+        .rose-petal:nth-child(6) {
+            transform: translate(-50%, -50%) rotate(300deg) translateY(-20px);
+        }
+
+        /* Lớp cánh giữa */
+        .rose-petal-inner {
+            position: absolute;
+            width: 30px;
+            height: 38px;
+            background: linear-gradient(135deg, #c2185b 0%, #e91e63 50%, #f06292 100%);
+            border-radius: 60% 20% 60% 20%;
+            top: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.15), 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .rose-petal-inner:nth-child(7) {
+            transform: translate(-50%, -50%) rotate(30deg) translateY(-12px);
+        }
+        .rose-petal-inner:nth-child(8) {
+            transform: translate(-50%, -50%) rotate(90deg) translateY(-12px);
+        }
+        .rose-petal-inner:nth-child(9) {
+            transform: translate(-50%, -50%) rotate(150deg) translateY(-12px);
+        }
+        .rose-petal-inner:nth-child(10) {
+            transform: translate(-50%, -50%) rotate(210deg) translateY(-12px);
+        }
+        .rose-petal-inner:nth-child(11) {
+            transform: translate(-50%, -50%) rotate(270deg) translateY(-12px);
+        }
+        .rose-petal-inner:nth-child(12) {
+            transform: translate(-50%, -50%) rotate(330deg) translateY(-12px);
+        }
+
+        .rose-center {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle, #880e4f 0%, #ad1457 50%, #c2185b 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(136, 14, 79, 0.6), inset -2px -2px 3px rgba(0,0,0,0.3);
+        }
+
+        .stem {
+            position: absolute;
+            width: 4px;
+            height: 60px;
+            background: linear-gradient(to bottom, #2e7d32, #66bb6a);
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 15px;
+            background: linear-gradient(135deg, #2e7d32, #66bb6a);
+            border-radius: 0 50% 50% 0;
+            bottom: -30px;
+        }
+
+        .leaf:nth-child(1) {
+            left: -10px;
+            transform: rotate(-30deg);
+        }
+
+        .leaf:nth-child(2) {
+            right: -10px;
+            transform: rotate(30deg) scaleX(-1);
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 40px auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.8s ease-out 0.9s both;
+        }
+
+        .message-box h2 {
+            color: #0066cc;
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .message-box p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.2em;
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: fall 8s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+            .subtitle {
+                font-size: 1.2em;
+            }
+            .message-box {
+                padding: 20px;
+                margin: 20px 10px;
+            }
+            .message-box h2 {
+                font-size: 1.5em;
+            }
+            .message-box p {
+                font-size: 1em;
+            }
+            .flower {
+                width: 80px;
+                height: 80px;
+            }
+            .rose {
+                width: 80px;
+                height: 80px;
+            }
+            .rose-petal {
+                width: 32px;
+                height: 40px;
+            }
+            .rose-petal:nth-child(1) {
+                transform: translate(-50%, -50%) rotate(0deg) translateY(-16px);
+            }
+            .rose-petal:nth-child(2) {
+                transform: translate(-50%, -50%) rotate(60deg) translateY(-16px);
+            }
+            .rose-petal:nth-child(3) {
+                transform: translate(-50%, -50%) rotate(120deg) translateY(-16px);
+            }
+            .rose-petal:nth-child(4) {
+                transform: translate(-50%, -50%) rotate(180deg) translateY(-16px);
+            }
+            .rose-petal:nth-child(5) {
+                transform: translate(-50%, -50%) rotate(240deg) translateY(-16px);
+            }
+            .rose-petal:nth-child(6) {
+                transform: translate(-50%, -50%) rotate(300deg) translateY(-16px);
+            }
+            .rose-petal-inner {
+                width: 24px;
+                height: 30px;
+            }
+            .rose-petal-inner:nth-child(7) {
+                transform: translate(-50%, -50%) rotate(30deg) translateY(-10px);
+            }
+            .rose-petal-inner:nth-child(8) {
+                transform: translate(-50%, -50%) rotate(90deg) translateY(-10px);
+            }
+            .rose-petal-inner:nth-child(9) {
+                transform: translate(-50%, -50%) rotate(150deg) translateY(-10px);
+            }
+            .rose-petal-inner:nth-child(10) {
+                transform: translate(-50%, -50%) rotate(210deg) translateY(-10px);
+            }
+            .rose-petal-inner:nth-child(11) {
+                transform: translate(-50%, -50%) rotate(270deg) translateY(-10px);
+            }
+            .rose-petal-inner:nth-child(12) {
+                transform: translate(-50%, -50%) rotate(330deg) translateY(-10px);
+            }
+            .rose-center {
+                width: 14px;
+                height: 14px;
+            }
+            .stem {
+                height: 40px;
+                bottom: -40px;
+            }
+            .leaf {
+                width: 15px;
+                height: 12px;
+                bottom: -20px;
+            }
+            .flower-container {
+                gap: 15px;
+                margin: 20px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.5em;
+            }
+            .subtitle {
+                font-size: 1em;
+            }
+            .flower {
+                width: 60px;
+                height: 60px;
+            }
+            .rose {
+                width: 60px;
+                height: 60px;
+            }
+            .rose-petal {
+                width: 24px;
+                height: 30px;
+            }
+            .rose-petal:nth-child(1) {
+                transform: translate(-50%, -50%) rotate(0deg) translateY(-12px);
+            }
+            .rose-petal:nth-child(2) {
+                transform: translate(-50%, -50%) rotate(60deg) translateY(-12px);
+            }
+            .rose-petal:nth-child(3) {
+                transform: translate(-50%, -50%) rotate(120deg) translateY(-12px);
+            }
+            .rose-petal:nth-child(4) {
+                transform: translate(-50%, -50%) rotate(180deg) translateY(-12px);
+            }
+            .rose-petal:nth-child(5) {
+                transform: translate(-50%, -50%) rotate(240deg) translateY(-12px);
+            }
+            .rose-petal:nth-child(6) {
+                transform: translate(-50%, -50%) rotate(300deg) translateY(-12px);
+            }
+            .rose-petal-inner {
+                width: 18px;
+                height: 22px;
+            }
+            .rose-petal-inner:nth-child(7) {
+                transform: translate(-50%, -50%) rotate(30deg) translateY(-8px);
+            }
+            .rose-petal-inner:nth-child(8) {
+                transform: translate(-50%, -50%) rotate(90deg) translateY(-8px);
+            }
+            .rose-petal-inner:nth-child(9) {
+                transform: translate(-50%, -50%) rotate(150deg) translateY(-8px);
+            }
+            .rose-petal-inner:nth-child(10) {
+                transform: translate(-50%, -50%) rotate(210deg) translateY(-8px);
+            }
+            .rose-petal-inner:nth-child(11) {
+                transform: translate(-50%, -50%) rotate(270deg) translateY(-8px);
+            }
+            .rose-petal-inner:nth-child(12) {
+                transform: translate(-50%, -50%) rotate(330deg) translateY(-8px);
+            }
+            .rose-center {
+                width: 12px;
+                height: 12px;
+            }
+            .stem {
+                height: 30px;
+                bottom: -30px;
+                width: 3px;
+            }
+            .leaf {
+                width: 12px;
+                height: 10px;
+                bottom: -15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1 class="title">🌸 CHÚC MỪNG 20/10 🌸</h1>
+        <p class="subtitle">Chúc các chị em CFC luôn xinh đẹp, tươi trẻ và hạnh phúc!</p>
+        
+        <div class="flower-container">
+            <div class="flower">
+                <div class="rose">
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-center"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                </div>
+            </div>
+            <div class="flower">
+                <div class="rose">
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-center"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                </div>
+            </div>
+            <div class="flower">
+                <div class="rose">
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-petal-inner"></div>
+                    <div class="rose-center"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-box">
+            <h2>💐 Lời Chúc Chân Thành 💐</h2>
+            <p>
+                Chúc các chị em CFC một ngày 20/10 thật tràn ngập niềm vui và hạnh phúc!
+                <br><br>
+                💰 Chúc các chị em <strong>tiền vào như nước, tài lộc dồi dào</strong>, làm ăn phát đạt, kinh doanh thịnh vượng!
+                <br><br>
+                Chúc các chị em luôn tươi trẻ, xinh đẹp, mạnh khỏe và thành công rực rở trong công việc cũng như cuộc sống.
+                <br><br>
+                💵 <strong>Tiền nhiều của dư</strong>, túi không bao giờ thiếu, ví luôn căng đầy!
+                <br><br>
+                Mong rằng nụ cười luôn nở trên môi và yêu thương luôn chan hòa trong tim!
+                <br><br>
+                <strong>✨ Yêu các chị em nhiều lắm! 💖✨</strong>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Tạo hiệu ứng tim rơi
+        const heartsContainer = document.getElementById('hearts');
+        const heartSymbols = ['❤️', '💕', '💖', '💗', '🌸', '🌺', '🌹', '💐'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Tạo tim rơi liên tục
+        setInterval(createHeart, 300);
+
+        // Tạo một số tim ban đầu
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+    </script>
+</body>
+</html>
